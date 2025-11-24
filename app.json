@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "motion-fps",
-    "slug": "motion-fps",
+    "name": "react-native-motion-elements",
+    "slug": "react-native-motion-elements",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "motionfps",
+    "scheme": "rnmotionelements",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.delta4.rnmotionelements"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +20,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.delta4.rnmotionelements"
     },
     "web": {
       "output": "static",
@@ -43,6 +45,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3cf6c8ac-8152-436f-a86f-9766f37e963d"
+      }
+    },
+    "owner": "simon5963"
   }
 }
