@@ -5,7 +5,13 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export function EdgeBlurGradients() {
+interface EdgeBlurGradientsProps {
+  disableTop?: boolean;
+  disableBottom?: boolean;
+  bottomHeight?: number;
+}
+
+export function EdgeBlurGradients({ disableTop, disableBottom, bottomHeight = 60 }: EdgeBlurGradientsProps) {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const insets = useSafeAreaInsets();
@@ -13,30 +19,34 @@ export function EdgeBlurGradients() {
   return (
     <>
       {/* Top blur gradient */}
-      <BlurView intensity={50} tint={isDark ? 'dark' : 'light'} style={[styles.topBlur, { height: 60 + insets.top }]}>
-        <LinearGradient
-          colors={[
-            isDark ? 'rgba(0, 0, 0, 1)' : 'rgba(255, 255, 255, 1)',
-            isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(255, 255, 255, 0.6)',
-            isDark ? 'rgba(0, 0, 0, 0)' : 'rgba(255, 255, 255, 0)',
-          ]}
-          locations={[0, 0.5, 1]}
-          style={styles.gradient}
-        />
-      </BlurView>
+      {!disableTop && (
+        <BlurView intensity={50} tint={isDark ? 'dark' : 'light'} style={[styles.topBlur, { height: 60 + insets.top }]}>
+          <LinearGradient
+            colors={[
+              isDark ? 'rgba(0, 0, 0, 1)' : 'rgba(255, 255, 255, 1)',
+              isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+              isDark ? 'rgba(0, 0, 0, 0)' : 'rgba(255, 255, 255, 0)',
+            ]}
+            locations={[0, 0.5, 1]}
+            style={styles.gradient}
+          />
+        </BlurView>
+      )}
 
       {/* Bottom blur gradient */}
-      <BlurView intensity={20} tint={isDark ? 'dark' : 'light'} style={[styles.bottomBlur, { height: 60, bottom: 0}]}>
-        <LinearGradient
-          colors={[
-            isDark ? 'rgba(0, 0, 0, 0)' : 'rgba(255, 255, 255, 0)',
-            isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(255, 255, 255, 0.6)',
-            isDark ? 'rgba(0, 0, 0, 1)' : 'rgba(255, 255, 255, 1)',
-          ]}
-          locations={[0, 0.5, 1]}
-          style={styles.gradient}
-        />
-      </BlurView>
+      {!disableBottom && (
+        <BlurView intensity={20} tint={isDark ? 'dark' : 'light'} style={[styles.bottomBlur, { height: bottomHeight, bottom: 0}]}>
+          <LinearGradient
+            colors={[
+              isDark ? 'rgba(0, 0, 0, 0)' : 'rgba(255, 255, 255, 0)',
+              isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+              isDark ? 'rgba(0, 0, 0, 1)' : 'rgba(255, 255, 255, 1)',
+            ]}
+            locations={[0, 0.5, 1]}
+            style={styles.gradient}
+          />
+        </BlurView>
+      )}
     </>
   );
 }

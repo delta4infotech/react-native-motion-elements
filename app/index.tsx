@@ -50,6 +50,12 @@ const demoCategories: DemoCategory[] = [
     icon: 'square.stack.3d.up',
     href: '/ui-components',
   },
+  {
+    title: 'Legend Chat Demo',
+    description: 'High-performance chat with @legendapp/list',
+    icon: 'bubble.left.and.bubble.right',
+    href: '/legend-demo',
+  },
 ];
 
 export default function HomeScreen() {
