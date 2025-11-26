@@ -140,6 +140,7 @@ function TabBarItem({ route, isFocused, label, onPress, options }: TabBarItemPro
         return <RadioIcon {...iconProps} />;
       case 'index':
         return <InboxIcon {...iconProps} />;
+      case 'settings':
       case 'animations':
         return <SettingsIcon {...iconProps} />;
       default:

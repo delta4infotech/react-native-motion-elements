@@ -1,4 +1,4 @@
-import { EdgeBlurGradients } from '@/components/edge-blur-gradients';
+import { EdgeFade } from '@/components/edge-fade';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -63,7 +63,7 @@ const generateMockChats = (count = 50) => {
     const source = sourceKeys[i % sourceKeys.length];
     const name = REAL_NAMES[i % REAL_NAMES.length] + (i >= REAL_NAMES.length ? ` ${i}` : '');
     const isEscalated = i % 7 === 0; // Every 7th chat is escalated
-    
+
     return {
       id: i.toString(),
       name: name,
@@ -85,12 +85,12 @@ const ITEM_HEIGHT = 80;
 const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () => void, theme: 'light' | 'dark' }) => {
   const sourceInfo = SOURCES[item.source as ChatSource];
   const colors = Colors[theme];
-  
+
   // Theme-specific styles
-  const itemBackgroundColor = item.isEscalated 
-    ? (theme === 'dark' ? '#3A3000' : '#FEF9E7') 
+  const itemBackgroundColor = item.isEscalated
+    ? (theme === 'dark' ? '#3A3000' : '#FEF9E7')
     : colors.background;
-    
+
   const textColor = colors.text;
   const secondaryTextColor = theme === 'dark' ? '#9BA1A6' : '#666';
   const escalatedMessageColor = theme === 'dark' ? '#F39C12' : '#D35400';
@@ -100,7 +100,7 @@ const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () 
     <TouchableOpacity
       style={[
         styles.itemContainer,
-        { 
+        {
           backgroundColor: itemBackgroundColor,
           borderBottomColor: borderColor,
         }
@@ -109,7 +109,7 @@ const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () 
       activeOpacity={0.7}
     >
       {item.isEscalated && <View style={styles.escalatedIndicator} />}
-      
+
       <View style={styles.avatarContainer}>
         <View style={[styles.avatar, { backgroundColor: item.avatarColor }]}>
           <Text style={styles.avatarText}>{item.initials}</Text>
@@ -119,7 +119,7 @@ const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () 
         </View>
         {item.isOnline && <View style={[styles.onlineBadge, { borderColor: itemBackgroundColor }]} />}
       </View>
-      
+
       <View style={styles.contentContainer}>
         <View style={styles.headerRow}>
           <View style={styles.nameContainer}>
@@ -132,30 +132,30 @@ const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () 
           </View>
           <Text style={[styles.time, { color: secondaryTextColor }]}>{item.time}</Text>
         </View>
-        
+
         <View style={styles.messageRow}>
           <View style={styles.messageContent}>
             {item.lastMessage.includes('photo') && (
               <Ionicons name="camera" size={14} color={secondaryTextColor} style={styles.icon} />
             )}
-            <Text 
+            <Text
               style={[
-                styles.lastMessage, 
+                styles.lastMessage,
                 { color: secondaryTextColor },
                 item.isEscalated && { color: escalatedMessageColor, fontWeight: '500' }
-              ]} 
+              ]}
               numberOfLines={1}
             >
               {item.lastMessage}
             </Text>
           </View>
-          
+
           <View style={styles.metaContainer}>
-            <FontAwesome5 
-              name={sourceInfo.icon} 
-              size={20} 
-              color={sourceInfo.color} 
-              style={styles.sourceIcon} 
+            <FontAwesome5
+              name={sourceInfo.icon}
+              size={20}
+              color={sourceInfo.color}
+              style={styles.sourceIcon}
             />
             {item.unreadCount > 0 && (
               <View style={styles.unreadBadge}>
@@ -169,13 +169,13 @@ const ListItem = React.memo(({ item, onPress, theme }: { item: any, onPress: () 
   );
 });
 
-const FilterChips = ({ 
-  selected, 
-  onSelect, 
+const FilterChips = ({
+  selected,
+  onSelect,
   theme,
   style
-}: { 
-  selected: FilterType, 
+}: {
+  selected: FilterType,
   onSelect: (filter: FilterType) => void,
   theme: 'light' | 'dark',
   style?: any
@@ -186,8 +186,8 @@ const FilterChips = ({
 
   return (
     <Animated.View style={[
-      styles.headerContainer, 
-      { 
+      styles.headerContainer,
+      {
         paddingTop: insets.top + 10,
         backgroundColor: colors.background,
         borderBottomColor: colors.border
@@ -195,9 +195,9 @@ const FilterChips = ({
       style
     ]}>
       <Text style={[styles.headerTitle, { color: colors.text }]}>Inbox</Text>
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false} 
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.filterContainer}
       >
         {filters.map((filter) => {
@@ -236,9 +236,9 @@ export default function LegendChatListScreen() {
   const theme = colorScheme ?? 'light';
   const [selectedFilter, setSelectedFilter] = useState<FilterType>('All');
   const insets = useSafeAreaInsets();
-  
+
   const allChats = useMemo(() => generateMockChats(), []);
-  
+
   const filteredChats = useMemo(() => {
     switch (selectedFilter) {
       case 'Unresolved':
@@ -280,8 +280,8 @@ export default function LegendChatListScreen() {
   });
 
   const renderItem = ({ item }: { item: any }) => (
-    <ListItem 
-      item={item} 
+    <ListItem
+      item={item}
       onPress={() => router.push({ pathname: '/legend-chat', params: { name: item.name } })}
       theme={theme}
     />
@@ -289,26 +289,26 @@ export default function LegendChatListScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <FilterChips 
-        selected={selectedFilter} 
-        onSelect={setSelectedFilter} 
-        theme={theme} 
+      <FilterChips
+        selected={selectedFilter}
+        onSelect={setSelectedFilter}
+        theme={theme}
         style={[styles.absoluteHeader, headerStyle]}
       />
-      
+
       <AnimatedLegendList
         data={filteredChats}
         renderItem={renderItem}
         keyExtractor={(item: any) => item.id}
         estimatedItemSize={ITEM_HEIGHT}
         contentContainerStyle={[
-          styles.listContent, 
+          styles.listContent,
           { paddingTop: HEADER_HEIGHT } // Push content down to make room for absolute header
         ]}
         onScroll={scrollHandler}
         scrollEventThrottle={16}
       />
-      <EdgeBlurGradients disableTop bottomHeight={60} />
+      <EdgeFade bottom height={80} />
     </ThemedView>
   );
 }

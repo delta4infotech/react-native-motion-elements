@@ -56,6 +56,12 @@ const demoCategories: DemoCategory[] = [
     icon: 'bubble.left.and.bubble.right',
     href: '/legend-demo',
   },
+  {
+    title: 'Blur Animation Demo',
+    description: 'Animated blur fade-in effect with expo-blur',
+    icon: 'eye',
+    href: '/blur-demo',
+  },
 ];
 
 export default function HomeScreen() {
